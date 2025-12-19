@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>God Mode Ultra</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+ <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#26c6da">
+
+ <style>
+
+
+    /* Reset & basics */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #fff;
+  background: #0a0a0a;
+}
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #111;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  box-shadow: 0 2px 15px rgba(0,0,0,0.7);
+}
+
+header .logo { font-size: 1.8rem; font-weight: bold; color:#26c6da; }
+
+header nav ul {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+header nav ul li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+header nav ul li a:hover { color: #26c6da; text-shadow:0 0 10px #26c6da; }
+
+.menu-toggle { display: none; font-size: 2rem; cursor:pointer; color:#26c6da; }
+
+/* Hero */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(-45deg, #ff0080, #7928ca, #00cccc, #ffcc00);
+  background-size: 400% 400%;
+  animation: gradient 20s ease infinite;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  color:black;
+  text-shadow: 0 0 10px #26c6da, 0 0 20px #26c6da, 0 0 30px #26c6da;
+  margin-bottom: 20px;
+}
+
+.hero p { font-size:1.2rem; margin-bottom:30px; color:#fff; text-shadow:0 0 5px #fff; }
+
+.hero button {
+  padding: 15px 30px;
+  font-size:1.1rem;
+  border:none;
+  border-radius:10px;
+  background:red;
+  color:#111;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.hero button:hover { transform: scale(1.1); box-shadow:0 0 20px black; }
+
+/* Gradient Animation */
+@keyframes gradient {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Section Titles */
+.section-title {
+  font-size:2.5rem;
+  margin-bottom:40px;
+  color:#0292a5;
+  text-align:center;
+  text-shadow:0 0 5px #26c6da,0 0 15px #26c6da;
+  opacity:0; transform:translateY(50px); transition:1s;
+}
+
+/* Cards Section */
+.cards-section {
+  padding:80px 40px;
+  background:#111;
+  opacity:0; transform:translateY(50px); transition:1s;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.card {
+  background:#222;
+  padding:30px;
+  border-radius:15px;
+  box-shadow:0 5px 20px rgba(38,198,218,0.2);
+  text-align:center;
+  transition:0.5s;
+}
+
+.card:hover { transform:translateY(-10px) scale(1.05); box-shadow:0 10px 30px #26c6da; }
+
+.card h3 { margin-top:15px; color:#26c6da; }
+
+.card p { color:#fff; }
+
+/* About Section */
+.about { padding:80px 40px; text-align:center; background:#000; opacity:0; transform:translateY(50px); transition:1s; }
+
+/* Portfolio */
+.portfolio { padding:80px 40px; background:#111; opacity:0; transform:translateY(50px); transition:1s; }
+
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:20px; }
+
+.grid-item { background:#222; padding:50px; text-align:center; border-radius:15px; font-size:1.2rem; box-shadow:0 5px 15px rgba(38,198,218,0.2); transition:0.5s; }
+
+.grid-item:hover { transform:scale(1.05); box-shadow:0 10px 25px #26c6da; }
+
+/* Contact */
+.contact { padding:80px 40px; text-align:center; background:#000; opacity:0; transform:translateY(50px); transition:1s; }
+
+.social { margin-top:20px; display:flex; justify-content:center; gap:20px; }
+
+.social a { color:#26c6da; font-size:1.5rem; transition:0.3s; }
+
+.social a:hover { color:#ff0080; transform:scale(1.3); text-shadow:0 0 10px #ff0080; }
+
+/* Footer */
+footer { text-align:center; padding:30px; background:#111; color:#26c6da; }
+
+/* Scroll show animation */
+.show { opacity:1; transform:translateY(0); transition:1s; }
+
+/* Responsive */
+@media(max-width:768px){
+  header nav ul { flex-direction:column; position:absolute; top:70px; right:0; width:200px; background:#111; display:none; }
+  header nav ul.active { display:flex; }
+  .menu-toggle { display:block; }
+  .hero h1 { font-size:2.2rem; }
+  .hero p { font-size:1rem; }
+}
+
+ </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">GodModeUltra</div>
+    <nav>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="menu-toggle">&#9776;</div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+      <h1 class="neon">Welcome to God Mode Ultra</h1>
+      <p><h2 style="color:rgb(17, 16, 16); ">My Name is Yohannes
+        <br>Yesss i did it
+      </h2></p>
+      <p>Scroll down to experience extreme design and animations.</p>
+      <button>Get Started</button>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="cards-section">
+      <h2 class="section-title">Features</h2>
+      <div class="cards">
+        <div class="card"><i class="fas fa-rocket"></i><h3>Fast</h3><p>Optimized speed on all devices.</p></div>
+        <div class="card"><i class="fas fa-paint-brush"></i><h3>Stylish</h3><p>Neon-glow animations and smooth gradients.</p></div>
+        <div class="card"><i class="fas fa-lock"></i><h3>Secure</h3><p>Built with modern best practices.</p></div>
+        <div class="card"><i class="fas fa-mobile-alt"></i><h3>Responsive</h3><p>Perfect for mobile, tablet, and desktop.</p></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about">
+      <h2 class="section-title">About Ultra</h2>
+      <p>This layout is designed to push web design to the extreme. Neon headings, parallax effects, smooth scroll, and animated cards make it feel alive.</p>
+    </section>
+
+    <!-- Portfolio -->
+    <section id="portfolio" class="portfolio">
+      <h2 class="section-title">Portfolio</h2>
+      <div class="grid">
+        <div class="grid-item">Project 1</div>
+        <div class="grid-item">Project 2</div>
+        <div class="grid-item">Project 3</div>
+        <div class="grid-item">Project 4</div>
+        <div class="grid-item">Project 5</div>
+        <div class="grid-item">Project 6</div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact">
+      <h2 class="section-title">Contact</h2>
+      <p>Follow me on social media:</p>
+      <div class="social">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#"><i class="fab fa-github"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 GodModeUltra. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('nav ul');
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+
+    const sections = document.querySelectorAll('section');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+        } else {
+          entry.target.classList.remove('show'); // repeat animation when leaving view
+        }
+      });
+    }, {threshold: 0.3});
+    sections.forEach(section => observer.observe(section));
+  </script>
+
+</body>
+</html>
